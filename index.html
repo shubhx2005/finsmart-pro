@@ -691,63 +691,149 @@ td{padding:14px 13px;border-top:1px solid #ffffff0d;font-size:11px}
 </nav>
 
 <script>
-let balance=84250;
-let historyList=[
- {name:"Shopping",amount:-2500,date:"Today"},
- {name:"Salary",amount:25000,date:"Yesterday"},
- {name:"Food",amount:-450,date:"Yesterday"}
+let balance = 84250;
+
+let historyList = [
+  {name:"Shopping",amount:-2500,date:"Today"},
+  {name:"Salary",amount:25000,date:"Yesterday"},
+  {name:"Food",amount:-450,date:"Yesterday"}
 ];
-function money(n){return "₹"+Number(n).toLocaleString("en-IN",{maximumFractionDigits:2})}
-function updateBalance(){
- document.getElementById("mainBalance").textContent=money(balance)+".00";
- document.getElementById("walletBalance").textContent=money(balance);
- document.getElementById("statBalance").textContent=money(balance);
+
+function money(n) {
+  return "₹" + Number(n).toLocaleString("en-IN");
 }
-function go(id,el){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- const page=document.getElementById(id);
- if(page)page.classList.add("active");
- document.querySelectorAll(".nav,.mobilebar button").forEach(b=>b.classList.remove("active"));
- document.querySelectorAll('[onclick*="go(\\''+id+'\\'"]').forEach(b=>b.classList.add("active"));
- document.getElementById("crumb").textContent=id.toUpperCase().replace("_"," ");
- window.scrollTo({top:0,behavior:"smooth"});
+
+function updateBalance() {
+  document.getElementById("mainBalance").textContent = money(balance) + ".00";
+  document.getElementById("walletBalance").textContent = money(balance);
+  document.getElementById("statBalance").textContent = money(balance);
 }
-function renderHistory(){
- const recent=document.getElementById("recent");
- recent.innerHTML=historyList.slice(0,5).map(t=>`
- <div class="tx"><div class="txleft"><div class="txicon">${t.amount>0?"↓":"↗"}</div>
- <div><div class="txname">${safe(t.name)}</div><div class="txdate">${t.date}</div></div></div>
- <b class="${t.amount>0?"positive":"negative"}">${t.amount>0?"+":"-"}${money(Math.abs(t.amount))}</b></div>`).join("");
- document.getElementById("transactionRows").innerHTML=historyList.map(t=>`
- <tr><td>${safe(t.name)}</td><td>${t.date}</td><td class="${t.amount>0?"positive":"negative"}">${t.amount>0?"+":"-"}${money(Math.abs(t.amount))}</td><td><span class="pill">Completed</span></td></tr>`).join("");
+
+function go(id, el) {
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+
+  const page = document.getElementById(id);
+  if (!page) return;
+
+  page.classList.add("active");
+
+  document.querySelectorAll(".nav, .mobilebar button").forEach(b => {
+    b.classList.remove("active");
+    const action = b.getAttribute("onclick") || "";
+    if (action.includes("go('" + id + "'")) {
+      b.classList.add("active");
+    }
+  });
+
+  document.getElementById("crumb").textContent = id.toUpperCase();
+  window.scrollTo({top:0,behavior:"smooth"});
 }
-function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function addMoney(){
- let amount=Number(document.getElementById("addAmount").value);
- if(!amount||amount<=0)return alert("Enter a valid amount.");
- balance+=amount;
- historyList.unshift({name:"Added Money",amount:amount,date:"Just now"});
- updateBalance();renderHistory();document.getElementById("addAmount").value="";
- alert(money(amount)+" added to your demo wallet!");
- go("wallet");
+
+function safe(s) {
+  return String(s).replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
 }
-function sendMoney(){
- let name=document.getElementById("recipient").value.trim();
- let amount=Number(document.getElementById("sendAmount").value);
- if(!name)return alert("Enter recipient name.");
- if(!amount||amount<=0)return alert("Enter a valid amount.");
- if(amount>balance)return alert("Insufficient demo wallet balance.");
- balance-=amount;
- historyList.unshift({name:"Sent to "+name,amount:-amount,date:"Just now"});
- updateBalance();renderHistory();
- document.getElementById("recipient").value="";
- document.getElementById("upi").value="";
- document.getElementById("sendAmount").value="";
- alert(money(amount)+" demo transfer successful!");
- go("transactions");
+
+function renderHistory() {
+  const recent = document.getElementById("recent");
+
+  if (recent) {
+    recent.innerHTML = historyList.slice(0,5).map(t => `
+      <div class="tx">
+        <div class="txleft">
+          <div class="txicon">${t.amount > 0 ? "↓" : "↗"}</div>
+          <div>
+            <div class="txname">${safe(t.name)}</div>
+            <div class="txdate">${safe(t.date)}</div>
+          </div>
+        </div>
+        <b class="${t.amount > 0 ? "positive" : "negative"}">
+          ${t.amount > 0 ? "+" : "-"}${money(Math.abs(t.amount))}
+        </b>
+      </div>
+    `).join("");
+  }
+
+  const rows = document.getElementById("transactionRows");
+
+  if (rows) {
+    rows.innerHTML = historyList.map(t => `
+      <tr>
+        <td>${safe(t.name)}</td>
+        <td>${safe(t.date)}</td>
+        <td class="${t.amount > 0 ? "positive" : "negative"}">
+          ${t.amount > 0 ? "+" : "-"}${money(Math.abs(t.amount))}
+        </td>
+        <td><span class="pill">Completed</span></td>
+      </tr>
+    `).join("");
+  }
 }
-updateBalance();renderHistory();
+
+function addMoney() {
+  const amount = Number(document.getElementById("addAmount").value);
+
+  if (!amount || amount <= 0) {
+    alert("Enter a valid amount.");
+    return;
+  }
+
+  balance += amount;
+  historyList.unshift({
+    name:"Added Money",
+    amount:amount,
+    date:"Just now"
+  });
+
+  updateBalance();
+  renderHistory();
+  document.getElementById("addAmount").value = "";
+
+  alert(money(amount) + " added to demo wallet!");
+  go("wallet");
+}
+
+function sendMoney() {
+  const name = document.getElementById("recipient").value.trim();
+  const amount = Number(document.getElementById("sendAmount").value);
+
+  if (!name) {
+    alert("Enter recipient name.");
+    return;
+  }
+
+  if (!amount || amount <= 0) {
+    alert("Enter a valid amount.");
+    return;
+  }
+
+  if (amount > balance) {
+    alert("Insufficient demo wallet balance.");
+    return;
+  }
+
+  balance -= amount;
+
+  historyList.unshift({
+    name:"Sent to " + name,
+    amount:-amount,
+    date:"Just now"
+  });
+
+  updateBalance();
+  renderHistory();
+
+  document.getElementById("recipient").value = "";
+  document.getElementById("upi").value = "";
+  document.getElementById("sendAmount").value = "";
+
+  alert(money(amount) + " demo transfer successful!");
+  go("transactions");
+}
+
+updateBalance();
+renderHistory();
 </script>
 </body>
-</html>
-    
+  </html>
