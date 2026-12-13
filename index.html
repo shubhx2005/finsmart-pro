@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinSmart Pro | Finance Dashboard</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{
+min-height:100vh;background:#080710;color:white;
+display:flex;align-items:center;justify-content:center;
+padding:20px;
+background-image:radial-gradient(circle at 15% 20%,#35145d 0,transparent 35%),radial-gradient(circle at 85% 80%,#25104c 0,transparent 35%);
+}
+.container{width:100%;max-width:1050px;display:grid;grid-template-columns:1fr 1fr;background:#100e1c;border:1px solid #35234d;border-radius:25px;overflow:hidden;box-shadow:0 20px 80px #0009}
+.left{padding:55px 40px;background:linear-gradient(145deg,#171024,#0b0913);display:flex;flex-direction:column;justify-content:space-between}
+.logo{font-size:26px;font-weight:800;color:#b77aff}
+.logo span{color:white}
+.tag{margin-top:70px}
+.tag h1{font-size:43px;line-height:1.2;margin-bottom:18px}
+.tag p{color:#aaa2bb;line-height:1.7}
+.stats{display:flex;gap:30px;margin-top:45px}
+.stats h2{color:#bd83ff;font-size:25px}
+.stats p{color:#938ba1;font-size:12px;margin-top:5px}
+.right{padding:55px 45px}
+.right h2{font-size:30px;margin-bottom:10px}
+.sub{color:#9e97ac;font-size:14px;margin-bottom:30px}
+.tabs{display:flex;gap:10px;margin-bottom:25px}
+.tabs button{flex:1;padding:12px;border:1px solid #393047;background:#191525;color:#aaa;border-radius:9px;cursor:pointer}
+.tabs button.active{background:#813cf1;color:white;border-color:#813cf1}
+label{display:block;font-size:13px;color:#c8c1d1;margin:17px 0 9px}
+input{width:100%;padding:15px;background:#1a1726;border:1px solid #383044;border-radius:9px;color:white;outline:none}
+input:focus{border-color:#a05cff}
+.forgot{text-align:right;color:#b982ff;font-size:12px;margin-top:12px;cursor:pointer}
+.submit{width:100%;padding:15px;margin-top:25px;border:0;border-radius:9px;background:linear-gradient(90deg,#7936e8,#b15aff);color:white;font-size:16px;font-weight:bold;cursor:pointer}
+.submit:hover{opacity:.85}
+.message{font-size:13px;margin-top:15px;color:#b982ff;line-height:1.5}
+.foot{color:#746b83;font-size:11px;margin-top:30px;text-align:center}
+.hidden{display:none}
+@media(max-width:700px){
+.container{grid-template-columns:1fr}
+.left{padding:30px}
+.tag{margin-top:35px}
+.tag h1{font-size:32px}
+.stats{margin-top:25px}
+.right{padding:35px 25px}
+}
+</style>
+</head>
+<body>
+<div class="container">
+<section class="left">
+<div class="logo">FinSmart<span> Pro.</span></div>
+<div class="tag">
+<h1>Master Your<br><span style="color:#b77aff">Money.</span></h1>
+<p>Take control of your financial future with a smarter, simpler and more powerful finance experience.</p>
+<div class="stats">
+<div><h2>24/7</h2><p>ACCESS</p></div>
+<div><h2>100%</h2><p>CONTROL</p></div>
+<div><h2>PRO</h2><p>EXPERIENCE</p></div>
+</div>
+</div>
+<p style="color:#716880;font-size:12px">YOUR MONEY. YOUR FUTURE.</p>
+</section>
+<section class="right">
+<h2 id="heading">Welcome Back.</h2>
+<p class="sub" id="subtitle">Sign in to access your finance dashboard.</p>
+<div class="tabs">
+<button class="active" id="loginTab" onclick="showForm('login')">Login</button>
+<button id="signupTab" onclick="showForm('signup')">Sign Up</button>
+</div>
+<form id="authForm">
+<div id="nameField" class="hidden">
+<label>Full Name</label>
+<input type="text" id="name" placeholder="Your name">
+</div>
+<label>Email Address</label>
+<input type="email" id="email" placeholder="you@example.com" required>
+<label>Password</label>
+<input type="password" id="password" placeholder="Enter password" minlength="6" required>
+<p class="forgot" onclick="resetPassword()">Forgot password?</p>
+<button class="submit" type="submit" id="submitBtn">Sign In →</button>
+<p class="message" id="message"></p>
+</form>
+<div class="foot">© 2026 FinSmart Pro. All rights reserved.</div>
+</section>
+</div>
+<script>
+let mode='login';
+function showForm(type){
+mode=type;
+document.getElementById('heading').textContent=type==='login'?'Welcome Back.':'Create Account.';
+document.getElementById('subtitle').textContent=type==='login'?'Sign in to access your finance dashboard.':'Join FinSmart Pro and manage your money.';
+document.getElementById('nameField').classList.toggle('hidden',type==='login');
+document.getElementById('name').required=type==='signup';
+document.getElementById('submitBtn').textContent=type==='login'?'Sign In →':'Create Account →';
+document.getElementById('loginTab').classList.toggle('active',type==='login');
+document.getElementById('signupTab').classList.toggle('active',type==='signup');
+document.getElementById('message').textContent='';
+}
+document.getElementById('authForm').addEventListener('submit',function(e){
+e.preventDefault();
+let email=document.getElementById('email').value;
+let password=document.getElementById('password').value;
+let name=document.getElementById('name').value;
+if(mode==='signup'){
+localStorage.setItem('finsmartUser',JSON.stringify({email,password,name}));
+document.getElementById('message').textContent='Account created on this device! You can now login.';
+showForm('login');
+}else{
+let user=JSON.parse(localStorage.getItem('finsmartUser')||'null');
+if(user&&user.email===email&&user.password===password){
+document.getElementById('message').textContent='Login successful! Dashboard coming next.';
+}else{
+document.getElementById('message').textContent='No matching local account. Please sign up first.';
+}
+}
+});
+function resetPassword(){
+document.getElementById('message').textContent='Please sign up again with a password you can remember. Password reset service will be added later.';
+}
+</script>
+</body>
+</html>
