@@ -388,5 +388,53 @@ let profile=JSON.parse(localStorage.getItem('fsProfile')||'null');
 if(profile){$('profileName').value=profile.name||'';$('profileEmail').value=profile.email||'';$('profilePhone').value=profile.phone||''}
 render();
 </script>
+const pages=[
+["⌂","Dashboard"],["◈","Digital Wallet"],["▣","Bank Accounts"],
+["＋","Add Money"],["➤","Send Money"],["⇩","Receive Money"],
+["⇄","Transactions"],["▥","Analytics"],["▤","Budget Planner"],
+["◎","Savings Goals"],["↗","Investments"],["▰","My Cards"],
+["♧","Notifications"],["♙","Profile"],["⚙","Settings"],
+["?","Help Center"],["♜","Security"]
+];
+
+const nav=document.getElementById("navigation");
+const screens=document.getElementById("screens");
+
+pages.forEach((p,i)=>{
+nav.innerHTML+=`<button class="nav-btn ${i===0?'active':''}" onclick="go(${i})"><span class="nav-icon">${p[0]}</span>${p[1]}</button>`;
+screens.innerHTML+=`
+<section class="screen ${i===0?'active':''}" id="page${i}">
+<div class="heading">${p[1]}</div>
+<div class="sub">FINSMART PRO / JARVIS FINANCIAL SYSTEM</div>
+<div class="glass">
+<div style="color:#ff4db8;font-size:11px;letter-spacing:3px;margin-bottom:15px">● YOUR FINANCIAL OVERVIEW</div>
+<div style="font:700 27px Orbitron;margin-bottom:10px">${i===0?'TOTAL BALANCE':' '+p[1].toUpperCase()}</div>
+<div style="font:700 35px Orbitron;color:#ff4db8;text-shadow:0 0 20px #ff168d">${i===0?'₹ 2,45,800':'₹ 00,000'}</div>
+<div style="color:#a99ba7;font-size:12px;margin-top:10px">${i===0?'Your money. Your control.':'Manage your '+p[1].toLowerCase()+' with JARVIS.'}</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px;margin-top:18px">
+<div class="glass"><div style="color:#a99ba7;font-size:12px">INCOME</div><h2 style="color:#ff4db8;margin-top:12px">₹ 45,000</h2></div>
+<div class="glass"><div style="color:#a99ba7;font-size:12px">EXPENSES</div><h2 style="color:#ff4db8;margin-top:12px">₹ 12,500</h2></div>
+<div class="glass"><div style="color:#a99ba7;font-size:12px">SAVINGS</div><h2 style="color:#ff4db8;margin-top:12px">₹ 32,500</h2></div>
+</div>
+<div class="glass" style="margin-top:18px">
+<div style="font:600 14px Orbitron;margin-bottom:15px">JARVIS ACTIVITY MONITOR</div>
+<div style="height:7px;background:#30202b;border-radius:10px;overflow:hidden">
+<div style="width:${35+i*3}%;height:100%;background:linear-gradient(90deg,#ff168d,#ff8acb);box-shadow:0 0 15px #ff168d"></div>
+</div>
+<p style="font-size:12px;color:#a99ba7;margin-top:12px">System status: Online · Secure demo mode</p>
+</div>
+</section>`;
+});
+
+function go(i){
+document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));
+document.getElementById("page"+i).classList.add("active");
+document.querySelectorAll(".nav-btn")[i].classList.add("active");
+window.scrollTo({top:0,behavior:"smooth"});
+}
+</script>
 </body>
 </html>
+
