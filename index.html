@@ -3,391 +3,80 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FinSmart Pro | JARVIS Finance</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FinSmart Pro | JARVIS</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
-:root{--bg:#070711;--panel:rgba(20,20,42,.62);--line:rgba(174,130,255,.2);--purple:#a855f7;--pink:#ec4899;--cyan:#38d9ff;--text:#f4efff;--muted:#9994b5;--glow:0 0 25px rgba(168,85,247,.22)}
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+:root{--p:#ff168d;--p2:#ff65bb;--bg:#08060b;--glass:rgba(255,255,255,.055);--line:rgba(255,22,141,.25);--muted:#a99ba8}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:radial-gradient(ellipse at 15% 10%,#241044 0,transparent 35%),radial-gradient(ellipse at 85% 80%,#15113d 0,transparent 38%),var(--bg);color:var(--text);font-family:Inter,sans-serif;min-height:100vh;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.14;background-image:linear-gradient(rgba(168,85,247,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(168,85,247,.13) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 90%)}
-.app{display:flex;min-height:100vh;position:relative}
-.sidebar{width:250px;position:fixed;inset:0 auto 0 0;background:rgba(8,8,22,.84);backdrop-filter:blur(24px);border-right:1px solid var(--line);padding:25px 17px;z-index:10;overflow-y:auto}
-.brand{font-family:Orbitron,sans-serif;font-size:20px;font-weight:800;letter-spacing:1px;margin:4px 8px 30px;background:linear-gradient(90deg,#fff,#c084fc,#ec4899);-webkit-background-clip:text;color:transparent}
-.brand small{display:block;font:9px Inter;letter-spacing:4px;color:var(--cyan);margin-top:7px}
-.nav-label{font-size:9px;color:#77718f;letter-spacing:2px;margin:22px 10px 9px}
-.nav button{width:100%;border:1px solid transparent;background:transparent;color:#aaa5c2;padding:12px 13px;margin:3px 0;border-radius:12px;display:flex;align-items:center;gap:13px;text-align:left;font-size:12px;cursor:pointer;transition:.25s}
-.nav button .ico{width:20px;text-align:center;font-size:17px}
-.nav button:hover,.nav button.active{color:white;background:linear-gradient(100deg,rgba(168,85,247,.23),rgba(236,72,153,.09));border-color:rgba(168,85,247,.35);box-shadow:inset 3px 0 var(--purple),0 0 18px rgba(168,85,247,.12)}
-.sidebar-bottom{margin:25px 5px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:rgba(168,85,247,.07)}
-.status{font-size:10px;color:#c4bbd9}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 10px #4ade80;margin-right:7px}
-.main{margin-left:250px;width:calc(100% - 250px);padding:25px 32px 50px}
-.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;gap:15px}
-.eyebrow{font:10px Orbitron;color:var(--cyan);letter-spacing:2px;margin-bottom:7px}
-h1{font:600 22px Orbitron;letter-spacing:.5px}
-.top-right{display:flex;align-items:center;gap:12px}
-.icon-btn,.avatar{border:1px solid var(--line);background:rgba(255,255,255,.05);color:white;border-radius:12px;width:40px;height:40px;display:grid;place-items:center;cursor:pointer}
-.avatar{background:linear-gradient(135deg,#9333ea,#ec4899);font-weight:800}
-.page{display:none;animation:fade .35s ease}.page.active{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.hero{border:1px solid rgba(192,132,252,.32);border-radius:22px;padding:28px;background:linear-gradient(115deg,rgba(79,35,130,.38),rgba(28,20,57,.48),rgba(20,20,42,.55));backdrop-filter:blur(20px);box-shadow:var(--glow);position:relative;overflow:hidden;margin-bottom:22px}
-.hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid rgba(192,132,252,.18);border-radius:50%;right:-65px;top:-100px;box-shadow:0 0 0 25px rgba(192,132,252,.035),0 0 0 55px rgba(192,132,252,.025),0 0 60px #9333ea}
-.hero h2{font:600 23px Orbitron;margin:10px 0}.hero p{color:#b6accd;font-size:12px;line-height:1.8;max-width:470px}
-.hero .balance{font:700 34px Orbitron;margin:15px 0;color:white;text-shadow:0 0 22px #b66cff}
-.hero-actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
-.btn{border:1px solid rgba(192,132,252,.45);border-radius:10px;padding:11px 17px;color:white;background:linear-gradient(110deg,#7e22ce,#be185d);font-weight:700;font-size:11px;cursor:pointer;box-shadow:0 0 18px rgba(168,85,247,.22);transition:.2s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 0 25px rgba(236,72,153,.45)}
-.btn.secondary{background:rgba(255,255,255,.06);box-shadow:none}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:20px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:19px;backdrop-filter:blur(20px);box-shadow:0 8px 30px rgba(0,0,0,.15);position:relative;overflow:hidden}
-.card:before{content:"";position:absolute;inset:0;background:linear-gradient(130deg,rgba(168,85,247,.055),transparent 55%);pointer-events:none}
-.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;align-items:center}
-.stat-icon{font-size:19px;color:#d8a5ff}
-.stat-value{font:600 20px Orbitron;margin:16px 0 8px}
-.positive{color:#4adea0;font-size:10px}.negative{color:#fb7185;font-size:10px}
-.section-head{display:flex;justify-content:space-between;align-items:center;margin:25px 0 14px}
-.section-head h3{font:500 13px Orbitron;letter-spacing:.6px}
-.muted{color:var(--muted);font-size:11px}
-.two{display:grid;grid-template-columns:1.5fr 1fr;gap:15px}
-.card-title{font:500 12px Orbitron;margin-bottom:17px}
-.chart{height:175px;display:flex;align-items:end;gap:12px;padding:15px 5px 0;border-bottom:1px solid var(--line)}
-.bar-wrap{height:100%;flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:8px}
-.bar{width:65%;min-width:9px;border-radius:6px 6px 2px 2px;background:linear-gradient(to top,#7e22ce,#ec4899,#38d9ff);box-shadow:0 0 14px rgba(168,85,247,.3);transition:.3s}
-.bar-wrap small{font-size:9px;color:var(--muted)}
-.transaction{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.06);gap:10px}
-.transaction:last-child{border:0}
-.tx-left{display:flex;align-items:center;gap:11px}
-.tx-icon{width:35px;height:35px;border-radius:11px;background:rgba(168,85,247,.14);display:grid;place-items:center}
-.tx-name{font-size:11px;font-weight:700}.tx-date{font-size:9px;color:var(--muted);margin-top:5px}
-.tx-amount{font-size:11px;font-weight:700}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:500px}
-th,td{text-align:left;padding:14px 10px;border-bottom:1px solid rgba(255,255,255,.07);font-size:10px}
-th{color:var(--muted);font-weight:500}
-td{color:#e5def2}
-.pill{padding:5px 9px;border-radius:20px;background:rgba(74,222,128,.1);color:#4adea0;font-size:9px}
-.pill.pending{background:rgba(250,204,21,.1);color:#facc15}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.field{margin-bottom:14px}
-.field label{display:block;font-size:10px;color:#aaa2c1;margin-bottom:8px}
-.field input,.field select,.field textarea{width:100%;background:rgba(4,4,17,.65);border:1px solid var(--line);border-radius:10px;padding:12px;color:white;outline:none;font:11px Inter}
-.field input:focus,.field select:focus{border-color:var(--purple);box-shadow:0 0 12px rgba(168,85,247,.18)}
-.field select option{background:#17132a}
-.full{grid-column:1/-1}
-.wallet-card{border:1px solid rgba(192,132,252,.4);border-radius:20px;padding:23px;background:linear-gradient(125deg,#37135e,#17142f 60%,#3a1241);min-height:190px;box-shadow:0 0 30px rgba(168,85,247,.2);position:relative;overflow:hidden}
-.wallet-card:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #c084fc55;border-radius:50%;right:-45px;top:35px;box-shadow:0 0 0 20px #c084fc12,0 0 0 42px #c084fc0b}
-.wallet-card .chip{font-size:24px}.wallet-card .number{font:16px Orbitron;letter-spacing:3px;margin:25px 0}
-.wallet-card .card-bottom{display:flex;justify-content:space-between;font-size:10px;color:#d6c7e9}
-.goal{margin:16px 0}.goal-line{display:flex;justify-content:space-between;font-size:10px;margin-bottom:9px}
-.progress{height:7px;background:#ffffff12;border-radius:10px;overflow:hidden}.progress span{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,#9333ea,#ec4899,#38d9ff)}
-.notice{padding:14px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;background:rgba(255,255,255,.025);font-size:11px;line-height:1.7}
-.notice b{display:block;margin-bottom:4px}
-.mobile-menu{display:none}
-.footer{text-align:center;color:#6f6988;font-size:9px;margin-top:35px;letter-spacing:1px}
-@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:700px){
-.sidebar{width:260px;transform:translateX(-100%);transition:.3s;box-shadow:20px 0 50px #0008}.sidebar.open{transform:translateX(0)}
-.main{margin-left:0;width:100%;padding:19px 15px 85px}
-.mobile-menu{display:grid}.topbar{margin-bottom:22px}h1{font-size:17px}
-.grid{gap:10px}.card{padding:14px}.stat-value{font-size:16px}
-.two{grid-template-columns:1fr}.hero{padding:21px}.hero h2{font-size:18px}.hero .balance{font-size:27px}
-.form-grid{grid-template-columns:1fr}.full{grid-column:auto}
-}
+body{background:var(--bg);color:white;font-family:Inter,sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 15% 10%,#ff168d24,transparent 40%),radial-gradient(ellipse at 85% 85%,#ff168d18,transparent 40%)}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.layout{display:flex;min-height:100vh}
+.sidebar{position:fixed;inset:0 auto 0 0;width:250px;background:#0b080eeF;backdrop-filter:blur(25px);border-right:1px solid var(--line);padding:25px 15px;overflow:auto;z-index:5}
+.logo{font:800 22px Orbitron;letter-spacing:1px;margin:5px 8px 35px;text-shadow:0 0 20px var(--p)}
+.logo span{color:var(--p)}
+.label{font-size:10px;letter-spacing:3px;color:#806b7b;margin:22px 12px 10px}
+.nav{display:flex;align-items:center;gap:13px;width:100%;padding:13px 12px;margin:4px 0;border:1px solid transparent;border-radius:11px;background:transparent;color:#b4a5b1;text-align:left;font-size:13px;transition:.25s}
+.nav:hover,.nav.active{background:linear-gradient(90deg,#ff168d35,transparent);border-color:var(--line);color:white;box-shadow:inset 3px 0 var(--p),0 0 18px #ff168d15}
+.nav i{font-style:normal;font-size:18px;width:22px;text-align:center}
+.main{margin-left:250px;width:calc(100% - 250px);padding:26px 32px 60px}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:30px;gap:12px}
+.system{font:600 14px Orbitron;letter-spacing:1px}
+.system span{color:var(--p)}
+.online{font-size:11px;color:#ff70bd}
+.avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ff168d,#651039);box-shadow:0 0 20px #ff168d66}
+.topright{display:flex;align-items:center;gap:15px}
+.page{display:none;animation:show .3s ease}
+.page.active{display:block}
+@keyframes show{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h1{font:700 25px Orbitron;margin-bottom:8px}
+.sub{font-size:12px;color:var(--muted);margin-bottom:25px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:18px}
+.glass{background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.018));border:1px solid var(--line);border-radius:17px;padding:21px;backdrop-filter:blur(20px);box-shadow:0 8px 35px #0008,inset 0 0 25px #ff168d08}
+.cardlabel{font-size:11px;color:var(--muted);letter-spacing:1px}
+.amount{font:700 25px Orbitron;margin-top:13px;color:#fff;text-shadow:0 0 15px #ff168d55}
+.pink{color:var(--p)}
+.small{font-size:11px;color:#ff72bb;margin-top:10px}
+.sectiontitle{font:600 14px Orbitron;margin-bottom:17px}
+.wide{margin-bottom:18px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{border:1px solid var(--line);background:#ff168d1b;color:white;padding:12px 17px;border-radius:10px;font-size:12px;transition:.2s}
+.btn.primary{background:linear-gradient(110deg,#ff168d,#b80063);box-shadow:0 0 20px #ff168d55;border:0}
+.btn:hover{box-shadow:0 0 22px #ff168d88;transform:translateY(-2px)}
+.field{width:100%;padding:13px;background:#100b12;border:1px solid var(--line);border-radius:9px;color:white;margin:8px 0 15px;outline:none}
+.field:focus{border-color:var(--p);box-shadow:0 0 12px #ff168d44}
+.field::placeholder{color:#82717e}
+.rowline{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #ffffff12;font-size:13px;gap:10px}
+.pill{font-size:10px;color:#ff83c5;background:#ff168d20;border:1px solid var(--line);padding:5px 9px;border-radius:20px}
+.bar{height:7px;background:#30202b;border-radius:10px;margin-top:14px;overflow:hidden}
+.bar span{display:block;height:100%;background:linear-gradient(90deg,#ff168d,#ff91ce);box-shadow:0 0 14px var(--p);border-radius:10px}
+.chart{height:135px;display:flex;align-items:end;gap:10px;padding:10px 0}
+.chart div{flex:1;background:linear-gradient(#ff65bb,#ff168d55);border-radius:7px 7px 2px 2px;box-shadow:0 0 14px #ff168d33}
+.mobilehead{display:none}
+@media(max-width:850px){.sidebar{width:70px;padding:20px 7px}.logo{font-size:0;text-align:center;margin:8px 0 30px}.logo:first-letter{font-size:22px}.label{display:none}.nav{justify-content:center;padding:13px 4px;font-size:0;gap:0}.nav i{font-size:20px}.main{margin-left:70px;width:calc(100% - 70px);padding:20px 14px 45px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.system{font-size:11px}.online{font-size:9px}.glass{padding:17px}h1{font-size:21px}}
 </style>
 </head>
 <body>
-<div class="app">
-<aside class="sidebar" id="sidebar">
-<div class="brand">FINSMART <span style="color:#ec4899">PRO</span><small>◈ INTELLIGENCE SYSTEM</small></div>
-<nav class="nav">
-<div class="nav-label">MAIN SYSTEM</div>
-<button class="active" data-page="dashboard"><span class="ico">⌂</span>Dashboard</button>
-<button data-page="wallet"><span class="ico">◈</span>Digital Wallet</button>
-<button data-page="banks"><span class="ico">▤</span>Bank Accounts</button>
-<button data-page="add"><span class="ico">⊕</span>Add Money</button>
-<button data-page="send"><span class="ico">➤</span>Send Money</button>
-<button data-page="receive"><span class="ico">⇩</span>Receive Money</button>
-<button data-page="transactions"><span class="ico">↔</span>Transactions</button>
-<div class="nav-label">FINANCIAL TOOLS</div>
-<button data-page="analytics"><span class="ico">▥</span>Analytics</button>
-<button data-page="budget"><span class="ico">◫</span>Budget Planner</button>
-<button data-page="savings"><span class="ico">◎</span>Savings Goals</button>
-<button data-page="investments"><span class="ico">⌁</span>Investments</button>
-<button data-page="cards"><span class="ico">▣</span>My Cards</button>
-<div class="nav-label">PERSONAL</div>
-<button data-page="notifications"><span class="ico">♧</span>Notifications</button>
-<button data-page="profile"><span class="ico">◉</span>Profile</button>
-<button data-page="settings"><span class="ico">⚙</span>Settings</button>
-<button data-page="help"><span class="ico">?</span>Help Center</button>
-<button data-page="security"><span class="ico">⬡</span>Security</button>
-</nav>
-<div class="sidebar-bottom"><div class="status"><span class="dot"></span>ALL SYSTEMS OPERATIONAL</div><div class="muted" style="margin-top:8px">FINSMART AI CORE · v2.0</div></div>
+<div class="layout">
+<aside class="sidebar">
+<div class="logo">FIN<span>SMART</span></div>
+<div class="label">MAIN MENU</div>
+<div id="navigation"></div>
+<div class="label">JARVIS SYSTEM</div>
+<button class="nav" onclick="go(16)"><i>◈</i>Security Center</button>
 </aside>
-
 <main class="main">
-<header class="topbar">
-<div style="display:flex;align-items:center;gap:12px">
-<button class="icon-btn mobile-menu" onclick="toggleMenu()">☰</button>
-<div><div class="eyebrow">FINANCIAL COMMAND CENTER</div><h1 id="pageTitle">Dashboard</h1></div>
-</div>
-<div class="top-right"><button class="icon-btn" onclick="go('notifications')">♧</button><button class="avatar" onclick="go('profile')">U</button></div>
+<header class="top">
+<div class="system">JARVIS <span>FINANCE SYSTEM</span></div>
+<div class="topright"><span class="online">● SYSTEM ONLINE</span><div class="avatar">👤</div></div>
 </header>
-
-<section class="page active" id="dashboard">
-<div class="hero">
-<div class="eyebrow">◈ YOUR FINANCIAL OVERVIEW</div>
-<h2>Welcome to FinSmart Pro</h2>
-<p>Your personal financial command center. Track, manage and control your money with intelligent insights.</p>
-<div class="balance" id="heroBalance">₹0.00</div>
-<div class="muted">TOTAL AVAILABLE BALANCE</div>
-<div class="hero-actions"><button class="btn" onclick="go('add')">＋ Add Money</button><button class="btn secondary" onclick="go('send')">➤ Send Money</button></div>
-</div>
-<div class="grid">
-<div class="card"><div class="stat-top">TOTAL BALANCE <span class="stat-icon">◈</span></div><div class="stat-value" id="statBalance">₹0</div><div class="positive">● Available funds</div></div>
-<div class="card"><div class="stat-top">TOTAL INCOME <span class="stat-icon">↗</span></div><div class="stat-value" id="statIncome">₹0</div><div class="positive">● Money received</div></div>
-<div class="card"><div class="stat-top">TOTAL EXPENSES <span class="stat-icon">↘</span></div><div class="stat-value" id="statExpense">₹0</div><div class="negative">● Money spent</div></div>
-<div class="card"><div class="stat-top">TRANSACTIONS <span class="stat-icon">⇄</span></div><div class="stat-value" id="statCount">0</div><div class="muted">All activity</div></div>
-</div>
-<div class="two">
-<div class="card"><div class="card-title">◈ FINANCIAL ACTIVITY</div><div class="chart" id="mainChart"></div></div>
-<div class="card"><div class="card-title">◈ QUICK ACTIONS</div>
-<div class="transaction" onclick="go('add')" style="cursor:pointer"><div class="tx-left"><div class="tx-icon">＋</div><div class="tx-name">Add Money</div></div><span>→</span></div>
-<div class="transaction" onclick="go('send')" style="cursor:pointer"><div class="tx-left"><div class="tx-icon">➤</div><div class="tx-name">Send Money</div></div><span>→</span></div>
-<div class="transaction" onclick="go('receive')" style="cursor:pointer"><div class="tx-left"><div class="tx-icon">⇩</div><div class="tx-name">Receive Money</div></div><span>→</span></div>
-<div class="transaction" onclick="go('analytics')" style="cursor:pointer"><div class="tx-left"><div class="tx-icon">▥</div><div class="tx-name">View Analytics</div></div><span>→</span></div>
-</div></div>
-<div class="section-head"><h3>RECENT TRANSACTIONS</h3><button class="btn secondary" onclick="go('transactions')">View All →</button></div>
-<div class="card" id="recentList"><div class="muted">No transactions yet. Add money or send a demo transaction.</div></div>
-</section>
-
-<section class="page" id="wallet">
-<div class="section-head"><h3>YOUR DIGITAL WALLET</h3><span class="pill">ACTIVE</span></div>
-<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
-<div class="wallet-card"><div class="chip">◈</div><div class="muted">FINSMART PREMIUM</div><div class="number">•••• &nbsp; •••• &nbsp; •••• &nbsp; 2048</div><div class="card-bottom"><span>FINSMART USER</span><span>VISA ◉</span></div></div>
-<div class="card"><div class="muted">WALLET BALANCE</div><div class="stat-value" id="walletBalance">₹0</div><p class="muted">Your demo wallet balance</p><div class="hero-actions"><button class="btn" onclick="go('add')">Add Funds</button></div></div>
-</div>
-<div class="section-head"><h3>WALLET ACTIVITY</h3></div><div class="card" id="walletActivity"><div class="muted">Your wallet activity will appear here.</div></div>
-</section>
-
-<section class="page" id="banks">
-<div class="section-head"><h3>CONNECTED ACCOUNTS</h3><span class="pill">DEMO MODE</span></div>
-<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
-<div class="card"><div class="stat-top">PRIMARY ACCOUNT <span class="stat-icon">▤</span></div><div class="stat-value" style="font-size:17px">Demo Bank</div><p class="muted">Account •••• 4821</p><p class="positive" style="margin-top:15px">● Demo account active</p></div>
-<div class="card"><div class="stat-top">DIGITAL WALLET <span class="stat-icon">◈</span></div><div class="stat-value" style="font-size:17px">FinSmart Wallet</div><p class="muted">Wallet •••• 2048</p><p class="positive" style="margin-top:15px">● Active</p></div>
-</div>
-<div class="notice">These are sample account details for the website demo. No real bank account is connected.</div>
-</section>
-
-<section class="page" id="add">
-<div class="section-head"><h3>ADD MONEY TO WALLET</h3></div>
-<div class="card" style="max-width:600px"><div class="eyebrow">◈ FUND YOUR WALLET</div><h2 style="font:18px Orbitron;margin:10px 0 22px">Add Funds</h2>
-<form onsubmit="addMoney(event)"><div class="field"><label>AMOUNT (₹)</label><input id="addAmount" type="number" min="1" placeholder="Enter amount" required></div><div class="field"><label>PAYMENT SOURCE</label><select id="addSource"><option>Demo Bank</option><option>UPI Demo</option><option>Cash Deposit Demo</option></select></div><button class="btn">＋ Add Demo Money</button></form>
-<p class="muted" style="margin-top:18px">Demo only — no real payment will be processed.</p></div>
-</section>
-
-<section class="page" id="send">
-<div class="section-head"><h3>SEND MONEY</h3></div>
-<div class="card" style="max-width:600px"><div class="eyebrow">➤ SECURE TRANSFER SIMULATION</div><h2 style="font:18px Orbitron;margin:10px 0 22px">Transfer Funds</h2>
-<form onsubmit="sendMoney(event)"><div class="field"><label>RECIPIENT NAME</label><input id="sendName" placeholder="Enter recipient name" required></div><div class="field"><label>UPI ID / MOBILE</label><input id="sendTo" placeholder="example@upi" required></div><div class="field"><label>AMOUNT (₹)</label><input id="sendAmount" type="number" min="1" placeholder="Enter amount" required></div><div class="field"><label>NOTE</label><input id="sendNote" placeholder="What's it for?"></div><button class="btn">➤ Send Demo Money</button></form>
-<p class="muted" style="margin-top:18px">Demo simulation only. No real transfer takes place.</p></div>
-</section>
-
-<section class="page" id="receive">
-<div class="section-head"><h3>RECEIVE MONEY</h3></div>
-<div class="card" style="max-width:550px;text-align:center;padding:35px">
-<div style="font-size:55px;color:#d8a5ff">▦</div><div class="eyebrow" style="margin-top:15px">YOUR DEMO PAYMENT ID</div>
-<h2 style="font:19px Orbitron;margin:12px">finsmart.demo@upi</h2>
-<p class="muted">Share this demo ID to show how receiving money could look.</p>
-<button class="btn" style="margin-top:20px" onclick="copyUPI()">Copy Payment ID</button>
-<div class="notice" style="margin-top:25px;text-align:left">This is a sample ID for display only. It cannot receive actual payments.</div>
-</div>
-</section>
-
-<section class="page" id="transactions">
-<div class="section-head"><h3>ALL TRANSACTIONS</h3><span class="muted" id="transactionCount">0 records</span></div>
-<div class="card"><div class="table-wrap"><table><thead><tr><th>DETAILS</th><th>DATE</th><th>TYPE</th><th>AMOUNT</th><th>STATUS</th></tr></thead><tbody id="allTransactions"><tr><td colspan="5" class="muted">No transactions yet.</td></tr></tbody></table></div></div>
-</section>
-
-<section class="page" id="analytics">
-<div class="section-head"><h3>FINANCIAL ANALYTICS</h3></div>
-<div class="grid">
-<div class="card"><div class="stat-top">INCOME</div><div class="stat-value" id="anIncome">₹0</div></div>
-<div class="card"><div class="stat-top">EXPENSES</div><div class="stat-value" id="anExpense">₹0</div></div>
-<div class="card"><div class="stat-top">NET BALANCE</div><div class="stat-value" id="anBalance">₹0</div></div>
-<div class="card"><div class="stat-top">ACTIVITY</div><div class="stat-value" id="anCount">0</div></div>
-</div>
-<div class="two"><div class="card"><div class="card-title">ACTIVITY OVERVIEW</div><div class="chart" id="anChart"></div></div><div class="card"><div class="card-title">FINANCIAL INSIGHT</div><p class="muted" id="insight" style="line-height:2">Add demo transactions to generate your financial insights.</p></div></div>
-</section>
-
-<section class="page" id="budget">
-<div class="section-head"><h3>MONTHLY BUDGET PLANNER</h3></div>
-<div class="card" style="max-width:650px"><div class="field"><label>MONTHLY BUDGET LIMIT (₹)</label><input id="budgetInput" type="number" min="1" placeholder="Example: 20000"></div><button class="btn" onclick="saveBudget()">Save Budget</button><div class="section-head"><h3>BUDGET USAGE</h3></div><div class="goal-line"><span>Spent</span><b id="budgetSpent">₹0</b></div><div class="progress"><span id="budgetBar" style="width:0%"></span></div><p class="muted" id="budgetRemain" style="margin-top:12px">Set your budget to start tracking.</p></div>
-</section>
-
-<section class="page" id="savings">
-<div class="section-head"><h3>SAVINGS GOALS</h3></div>
-<div class="card" style="max-width:650px"><div class="eyebrow">◎ BUILD YOUR FUTURE</div><div class="field"><label>GOAL NAME</label><input id="goalName" placeholder="e.g. New Laptop"></div><div class="form-grid"><div class="field"><label>TARGET AMOUNT (₹)</label><input id="goalTarget" type="number" min="1" placeholder="50000"></div><div class="field"><label>SAVED AMOUNT (₹)</label><input id="goalSaved" type="number" min="0" placeholder="10000"></div></div><button class="btn" onclick="addGoal()">＋ Create Goal</button><div class="section-head"><h3>YOUR GOALS</h3></div><div id="goalList"><p class="muted">No savings goals yet.</p></div></div>
-</section>
-
-<section class="page" id="investments">
-<div class="section-head"><h3>INVESTMENT OVERVIEW</h3><span class="pill pending">DEMO ONLY</span></div>
-<div class="grid">
-<div class="card"><div class="stat-top">PORTFOLIO VALUE</div><div class="stat-value">₹0</div><div class="muted">No investments added</div></div>
-<div class="card"><div class="stat-top">TOTAL RETURNS</div><div class="stat-value">0.00%</div><div class="muted">Demo data</div></div>
-</div>
-<div class="card"><div class="card-title">MARKET WATCHLIST</div><div class="transaction"><span class="tx-name">NIFTY 50</span><span class="muted">Sample index · Not live</span></div><div class="transaction"><span class="tx-name">SENSEX</span><span class="muted">Sample index · Not live</span></div><div class="transaction"><span class="tx-name">GOLD</span><span class="muted">Sample asset · Not live</span></div></div>
-<div class="notice" style="margin-top:15px">This screen is an educational demo, not live market data or investment advice.</div>
-</section>
-
-<section class="page" id="cards">
-<div class="section-head"><h3>MY DIGITAL CARDS</h3></div>
-<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr))">
-<div class="wallet-card"><div style="display:flex;justify-content:space-between"><span class="chip">◈</span><span class="muted">PREMIUM</span></div><div class="number">•••• &nbsp; •••• &nbsp; •••• &nbsp; 2048</div><div class="card-bottom"><span>FINSMART USER</span><span>VISA ◉</span></div></div>
-<div class="wallet-card" style="background:linear-gradient(125deg,#102d49,#17142f 60%,#30114a)"><div style="display:flex;justify-content:space-between"><span class="chip">◈</span><span class="muted">VIRTUAL</span></div><div class="number">•••• &nbsp; •••• &nbsp; •••• &nbsp; 9012</div><div class="card-bottom"><span>FINSMART USER</span><span>MASTER ◉</span></div></div>
-</div>
-<div class="notice">Illustrative card designs only. These are not active payment cards.</div>
-</section>
-
-<section class="page" id="notifications">
-<div class="section-head"><h3>NOTIFICATION CENTER</h3></div>
-<div class="notice"><b>◈ Welcome to FinSmart Pro</b>Your financial dashboard is ready. Explore all 17 modules.</div>
-<div class="notice"><b>⬡ Security mode</b>This is a demo application. No real bank credentials or payments are connected.</div>
-<div class="notice"><b>✦ Pro tip</b>Set a monthly budget and track your demo expenses.</div>
-</section>
-
-<section class="page" id="profile">
-<div class="section-head"><h3>MY PROFILE</h3></div>
-<div class="card" style="max-width:600px"><div style="display:flex;align-items:center;gap:16px;margin-bottom:24px"><div class="avatar" style="width:60px;height:60px;font-size:23px">U</div><div><h2 style="font:16px Orbitron">FinSmart User</h2><p class="muted">Personal Account · Demo</p></div></div>
-<div class="field"><label>FULL NAME</label><input id="profileName" value="FinSmart User"></div><div class="field"><label>EMAIL ADDRESS</label><input id="profileEmail" type="email" placeholder="you@example.com"></div><div class="field"><label>PHONE NUMBER</label><input id="profilePhone" placeholder="Your phone number"></div><button class="btn" onclick="saveProfile()">Save Profile</button></div>
-</section>
-
-<section class="page" id="settings">
-<div class="section-head"><h3>APP SETTINGS</h3></div>
-<div class="card" style="max-width:650px">
-<div class="transaction"><div><b class="tx-name">Interface theme</b><p class="muted">JARVIS dark glass interface</p></div><span class="pill">ACTIVE</span></div>
-<div class="transaction"><div><b class="tx-name">Currency</b><p class="muted">Indian Rupee (INR)</p></div><b>₹ INR</b></div>
-<div class="transaction"><div><b class="tx-name">Local demo storage</b><p class="muted">Your demo data stays in this browser</p></div><span class="pill">ON</span></div>
-<button class="btn secondary" style="margin-top:18px" onclick="if(confirm('Delete all demo transactions and goals?')){localStorage.removeItem('fsTx');localStorage.removeItem('fsGoals');localStorage.removeItem('fsBudget');location.reload()}">Reset Demo Data</button>
-</div>
-</section>
-
-<section class="page" id="help">
-<div class="section-head"><h3>HELP CENTER</h3></div>
-<div class="card" style="max-width:650px">
-<div class="notice"><b>How do I add money?</b>Open Add Money, enter an amount and submit. It adds demo funds to your local wallet.</div>
-<div class="notice"><b>How do I send money?</b>Open Send Money and enter recipient details. A demo transaction is recorded if the balance is sufficient.</div>
-<div class="notice"><b>Is this a real banking app?</b>No. FinSmart Pro is a front-end demonstration. It does not connect to banks or process payments.</div>
-<div class="notice"><b>Where is my demo data stored?</b>In your browser's local storage on this device.</div>
-</div>
-</section>
-
-<section class="page" id="security">
-<div class="section-head"><h3>SECURITY CENTER</h3><span class="pill">DEMO STATUS</span></div>
-<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">
-<div class="card"><div class="stat-icon">⬡</div><div class="stat-value" style="font-size:15px">Demo Mode</div><p class="muted">No real financial connection</p></div>
-<div class="card"><div class="stat-icon">◈</div><div class="stat-value" style="font-size:15px">Local Storage</div><p class="muted">Data stored in this browser</p></div>
-</div>
-<div class="card"><div class="card-title">SECURITY INFORMATION</div><div class="notice">Never enter real bank passwords, OTPs, card numbers or UPI PINs into this demo.</div><div class="notice">This website has no real authentication, payment gateway or banking backend.</div></div>
-</section>
-
-<div class="footer">FINSMART PRO · NEXT GENERATION FINANCIAL INTERFACE · DEMO BUILD</div>
+<div id="screens"></div>
 </main>
 </div>
-
 <script>
-const $=id=>document.getElementById(id);
-let tx=JSON.parse(localStorage.getItem('fsTx')||'[]');
-let goals=JSON.parse(localStorage.getItem('fsGoals')||'[]');
-let budget=Number(localStorage.getItem('fsBudget')||0);
-function money(n){return '₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2})}
-function save(){localStorage.setItem('fsTx',JSON.stringify(tx))}
-function go(page){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
- const target=$(page);if(target)target.classList.add('active');
- const button=document.querySelector('.nav button[data-page="'+page+'"]');
- $('pageTitle').textContent=button?button.innerText.trim():page;
- $('sidebar').classList.remove('open');render();
- window.scrollTo({top:0,behavior:'smooth'});
-}
-document.querySelectorAll('.nav button[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
-function toggleMenu(){$('sidebar').classList.toggle('open')}
-function totals(){
- let income=tx.filter(t=>t.type==='IN').reduce((s,t)=>s+t.amount,0);
- let expense=tx.filter(t=>t.type==='OUT').reduce((s,t)=>s+t.amount,0);
- return {income,expense,balance:income-expense};
-}
-function transaction(name,amount,type,note){
- tx.unshift({name,amount,type,note,date:new Date().toLocaleString('en-IN')});save();render();
-}
-function addMoney(e){
- e.preventDefault();let amount=Number($('addAmount').value);
- if(amount<=0)return alert('Enter a valid amount');
- transaction($('addSource').value,amount,'IN','Money added');e.target.reset();alert('Demo money added successfully!');
-}
-function sendMoney(e){
- e.preventDefault();let amount=Number($('sendAmount').value),b=totals().balance;
- if(amount<=0)return alert('Enter a valid amount');
- if(amount>b)return alert('Insufficient demo wallet balance!');
- transaction($('sendName').value,amount,'OUT',$('sendNote').value||'Money sent');
- e.target.reset();alert('Demo transfer recorded!');
-}
-function copyUPI(){
- if(navigator.clipboard)navigator.clipboard.writeText('finsmart.demo@upi').then(()=>alert('Demo ID copied!')).catch(()=>alert('finsmart.demo@upi'));
- else alert('finsmart.demo@upi');
-}
-function saveBudget(){
- budget=Number($('budgetInput').value);
- if(budget<=0)return alert('Enter a valid budget');
- localStorage.setItem('fsBudget',budget);render();alert('Budget saved!');
-}
-function addGoal(){
- let name=$('goalName').value.trim(),target=Number($('goalTarget').value),saved=Number($('goalSaved').value||0);
- if(!name||target<=0||saved<0)return alert('Enter valid goal details');
- goals.push({name,target,saved});localStorage.setItem('fsGoals',JSON.stringify(goals));
- $('goalName').value='';$('goalTarget').value='';$('goalSaved').value='';render();
-}
-function saveProfile(){
- localStorage.setItem('fsProfile',JSON.stringify({name:$('profileName').value,email:$('profileEmail').value,phone:$('profilePhone').value}));
- alert('Profile saved on this browser!');
-}
-function bars(id){
- let el=$(id);if(!el)return;
- let vals=[22,38,30,65,45,80,58,95,68,78,55,88];
- el.innerHTML=vals.map((v,i)=>'<div class="bar-wrap"><div class="bar" style="height:'+v+'%"></div><small>'+['J','F','M','A','M','J','J','A','S','O','N','D'][i]+'</small></div>').join('');
-}
-function render(){
- const t=totals();
- $('heroBalance').textContent=money(t.balance);
- $('statBalance').textContent=money(t.balance);
- $('statIncome').textContent=money(t.income);
- $('statExpense').textContent=money(t.expense);
- $('statCount').textContent=tx.length;
- $('walletBalance').textContent=money(t.balance);
- $('anIncome').textContent=money(t.income);
- $('anExpense').textContent=money(t.expense);
- $('anBalance').textContent=money(t.balance);
- $('anCount').textContent=tx.length;
- $('transactionCount').textContent=tx.length+' records';
- $('insight').textContent=tx.length?('You have recorded '+tx.length+' demo transactions. Your current demo balance is '+money(t.balance)+'. '+(t.income>=t.expense?'Your recorded income is higher than expenses.':'Your recorded expenses are higher than income.')):'Add demo transactions to generate your financial insights.';
- let html=tx.length?tx.slice(0,6).map(itemHTML).join(''):'<div class="muted">No transactions yet. Add money or send a demo transaction.</div>';
- $('recentList').innerHTML=html;$('walletActivity').innerHTML=html;
- $('allTransactions').innerHTML=tx.length?tx.map(t=>'<tr><td>'+escapeHTML(t.name)+'</td><td>'+escapeHTML(t.date)+'</td><td>'+(t.type==='IN'?'Income':'Expense')+'</td><td style="color:'+(t.type==='IN'?'#4adea0':'#fb7185')+'">'+(t.type==='IN'?'+':'−')+money(t.amount)+'</td><td><span class="pill">Completed</span></td></tr>').join(''):'<tr><td colspan="5" class="muted">No transactions yet.</td></tr>';
- let spent=t.expense,percent=budget?Math.min(100,spent/budget*100):0;
- $('budgetSpent').textContent=money(spent);$('budgetBar').style.width=percent+'%';
- $('budgetRemain').textContent=budget?money(Math.max(0,budget-spent))+' remaining from '+money(budget):'Set your budget to start tracking.';
- if($('budgetInput')&&!$('budgetInput').value)$('budgetInput').placeholder=budget?String(budget):'Example: 20000';
- $('goalList').innerHTML=goals.length?goals.map(g=>'<div class="goal"><div class="goal-line"><b>'+escapeHTML(g.name)+'</b><span>'+money(g.saved)+' / '+money(g.target)+'</span></div><div class="progress"><span style="width:'+Math.min(100,g.saved/g.target*100)+'%"></span></div></div>').join(''):'<p class="muted">No savings goals yet.</p>';
- bars('mainChart');bars('anChart');
-}
-function itemHTML(t){
- return '<div class="transaction"><div class="tx-left"><div class="tx-icon">'+(t.type==='IN'?'↙':'↗')+'</div><div><div class="tx-name">'+escapeHTML(t.name)+'</div><div class="tx-date">'+escapeHTML(t.date)+'</div></div></div><div class="tx-amount" style="color:'+(t.type==='IN'?'#4adea0':'#fb7185')+'">'+(t.type==='IN'?'+':'−')+money(t.amount)+'</div></div>';
-}
-function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-let profile=JSON.parse(localStorage.getItem('fsProfile')||'null');
-if(profile){$('profileName').value=profile.name||'';$('profileEmail').value=profile.email||'';$('profilePhone').value=profile.phone||''}
-render();
-</script>
 const pages=[
 ["⌂","Dashboard"],["◈","Digital Wallet"],["▣","Bank Accounts"],
 ["＋","Add Money"],["➤","Send Money"],["⇩","Receive Money"],
@@ -396,45 +85,82 @@ const pages=[
 ["♧","Notifications"],["♙","Profile"],["⚙","Settings"],
 ["?","Help Center"],["♜","Security"]
 ];
-
+let balance=Number(localStorage.getItem("fsBalance"))||245800;
+let transactions=JSON.parse(localStorage.getItem("fsTransactions")||"[]");
 const nav=document.getElementById("navigation");
 const screens=document.getElementById("screens");
-
 pages.forEach((p,i)=>{
-nav.innerHTML+=`<button class="nav-btn ${i===0?'active':''}" onclick="go(${i})"><span class="nav-icon">${p[0]}</span>${p[1]}</button>`;
-screens.innerHTML+=`
-<section class="screen ${i===0?'active':''}" id="page${i}">
-<div class="heading">${p[1]}</div>
-<div class="sub">FINSMART PRO / JARVIS FINANCIAL SYSTEM</div>
-<div class="glass">
-<div style="color:#ff4db8;font-size:11px;letter-spacing:3px;margin-bottom:15px">● YOUR FINANCIAL OVERVIEW</div>
-<div style="font:700 27px Orbitron;margin-bottom:10px">${i===0?'TOTAL BALANCE':' '+p[1].toUpperCase()}</div>
-<div style="font:700 35px Orbitron;color:#ff4db8;text-shadow:0 0 20px #ff168d">${i===0?'₹ 2,45,800':'₹ 00,000'}</div>
-<div style="color:#a99ba7;font-size:12px;margin-top:10px">${i===0?'Your money. Your control.':'Manage your '+p[1].toLowerCase()+' with JARVIS.'}</div>
-</div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px;margin-top:18px">
-<div class="glass"><div style="color:#a99ba7;font-size:12px">INCOME</div><h2 style="color:#ff4db8;margin-top:12px">₹ 45,000</h2></div>
-<div class="glass"><div style="color:#a99ba7;font-size:12px">EXPENSES</div><h2 style="color:#ff4db8;margin-top:12px">₹ 12,500</h2></div>
-<div class="glass"><div style="color:#a99ba7;font-size:12px">SAVINGS</div><h2 style="color:#ff4db8;margin-top:12px">₹ 32,500</h2></div>
-</div>
-<div class="glass" style="margin-top:18px">
-<div style="font:600 14px Orbitron;margin-bottom:15px">JARVIS ACTIVITY MONITOR</div>
-<div style="height:7px;background:#30202b;border-radius:10px;overflow:hidden">
-<div style="width:${35+i*3}%;height:100%;background:linear-gradient(90deg,#ff168d,#ff8acb);box-shadow:0 0 15px #ff168d"></div>
-</div>
-<p style="font-size:12px;color:#a99ba7;margin-top:12px">System status: Online · Secure demo mode</p>
-</div>
-</section>`;
+nav.innerHTML+=`<button class="nav ${i===0?'active':''}" onclick="go(${i})"><i>${p[0]}</i>${p[1]}</button>`;
+screens.innerHTML+=`<section class="page ${i===0?'active':''}" id="page${i}"></section>`;
 });
-
 function go(i){
-document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
-document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));
+document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+document.querySelectorAll(".nav").forEach(x=>x.classList.remove("active"));
 document.getElementById("page"+i).classList.add("active");
-document.querySelectorAll(".nav-btn")[i].classList.add("active");
-window.scrollTo({top:0,behavior:"smooth"});
+document.querySelectorAll(".nav")[i].classList.add("active");
+render(i);window.scrollTo(0,0);
 }
+function money(n){return "₹ "+Number(n).toLocaleString("en-IN")}
+function save(){localStorage.setItem("fsBalance",balance);localStorage.setItem("fsTransactions",JSON.stringify(transactions))}
+function addTransaction(type,amount,detail){
+transactions.unshift({type,amount,detail,date:new Date().toLocaleDateString()});
+save();
+}
+function render(i){
+let el=document.getElementById("page"+i);
+let title=pages[i][1];
+let income=45000,expense=12500;
+let recent=transactions.slice(0,5);
+let transactionHTML=recent.length?recent.map(t=>`<div class="rowline"><span>${t.type} · ${t.detail}<br><small style="color:#958590">${t.date}</small></span><b class="pink">${money(t.amount)}</b></div>`).join(""):'<p class="sub">No transactions yet. Your demo activity will appear here.</p>';
+let stat=(a,b,c)=>`<div class="grid"><div class="glass"><div class="cardlabel">${a}</div><div class="amount">${b}</div><div class="small">● Demo account</div></div><div class="glass"><div class="cardlabel">${c}</div><div class="amount">₹ 12,500</div><div class="small">● This month</div></div><div class="glass"><div class="cardlabel">SAVINGS</div><div class="amount">₹ 32,500</div><div class="small">+8.4% this month</div></div></div>`;
+let content="";
+if(i===0){
+content=`<div class="glass wide"><div class="cardlabel">TOTAL AVAILABLE BALANCE</div><div class="amount" style="font-size:35px">${money(balance)}</div><div class="small">✦ Your money. Your control.</div><div class="actions"><button class="btn primary" onclick="go(3)">＋ Add Money</button><button class="btn" onclick="go(4)">➤ Send Money</button><button class="btn" onclick="go(5)">⇩ Receive</button></div></div>${stat("TOTAL INCOME",money(income),"TOTAL EXPENSES")}<div class="glass wide"><div class="sectiontitle">FINANCIAL ACTIVITY</div><div class="chart">${[42,65,50,83,58,94,72,100,68,85,58,90].map(h=>`<div style="height:${h}%"></div>`).join("")}</div><div class="rowline"><span>Income</span><b class="pink">₹45,000</b></div><div class="rowline"><span>Expenses</span><b>₹12,500</b></div></div><div class="glass"><div class="sectiontitle">RECENT TRANSACTIONS</div>${transactionHTML}</div>`;
+}else if(i===3||i===4){
+let sending=i===4;
+content=`<div class="glass" style="max-width:550px"><div class="sectiontitle">${sending?'SEND MONEY':'ADD MONEY TO WALLET'}</div><label class="cardlabel">${sending?'RECIPIENT NAME':'SOURCE'}</label><input class="field" id="person" placeholder="${sending?'Enter recipient name':'Bank account / UPI'}"><label class="cardlabel">AMOUNT (INR)</label><input class="field" id="value" type="number" min="1" placeholder="Enter amount"><button class="btn primary" onclick="transfer(${sending})">${sending?'➤ Confirm Demo Transfer':'＋ Add Demo Money'}</button><p class="small">Demo only. No real payment or bank transfer will occur.</p></div>`;
+}else if(i===5){
+content=`<div class="glass"><div class="sectiontitle">RECEIVE MONEY</div><div class="amount">FINSMART@DEMO</div><p class="sub" style="margin-top:15px">Your demo payment ID</p><button class="btn primary" onclick="copyID()">Copy Payment ID</button><p class="small">This is a demo ID, not a real UPI address.</p></div>`;
+}else if(i===6){
+content=`<div class="glass"><div class="sectiontitle">ALL TRANSACTIONS</div>${transactionHTML}</div>`;
+}else if(i===7){
+content=`${stat("MONTHLY INCOME",money(income),"MONTHLY EXPENSES")}<div class="glass"><div class="sectiontitle">SPENDING ANALYTICS</div><div class="chart">${[35,50,45,70,55,85,65,90,75,100,68,80].map(h=>`<div style="height:${h}%"></div>`).join("")}</div><p class="small">Illustrative demo analytics</p></div>`;
+}else if(i===8){
+content=`<div class="glass"><div class="sectiontitle">MONTHLY BUDGET</div><div class="amount">₹ 30,000</div><p class="sub">Demo budget limit</p><div class="bar"><span style="width:42%"></span></div><p class="small">₹12,500 used · ₹17,500 remaining</p></div>`;
+}else if(i===9){
+content=`<div class="glass"><div class="sectiontitle">SAVINGS GOAL</div><div class="amount">₹ 50,000</div><p class="sub">Dream goal · Demo target</p><div class="bar"><span style="width:65%"></span></div><p class="small">65% goal progress</p></div>`;
+}else if(i===10){
+content=`<div class="grid"><div class="glass"><div class="cardlabel">DEMO PORTFOLIO</div><div class="amount">₹ 85,000</div><p class="small">Illustrative value</p></div><div class="glass"><div class="cardlabel">RETURNS</div><div class="amount">+8.2%</div><p class="small">Sample performance</p></div></div><div class="glass"><p class="sub">Investment figures are fictional examples, not real holdings or recommendations.</p></div>`;
+}else if(i===11){
+content=`<div class="glass"><div class="sectiontitle">MY DIGITAL CARDS</div><div style="max-width:390px;padding:28px;border-radius:18px;background:linear-gradient(130deg,#25051b,#c10b70,#27091f);box-shadow:0 0 30px #ff168d44"><div style="font:700 17px Orbitron">FINSMART <span style="color:#ffb5dd">PRO</span></div><div style="margin:35px 0 20px;font-size:20px;letter-spacing:4px">•••• •••• •••• 2048</div><div style="display:flex;justify-content:space-between;font-size:11px"><span>DEMO MEMBER</span><span>VIRTUAL CARD</span></div></div><p class="small">Fictional card preview. Not a usable payment card.</p></div>`;
+}else if(i===12){
+content=`<div class="glass"><div class="sectiontitle">NOTIFICATIONS</div><div class="rowline">✦ Welcome to FinSmart Pro <span class="pill">NEW</span></div><div class="rowline">◈ Demo wallet is ready <span class="pill">INFO</span></div><div class="rowline">♜ Security demo is active <span class="pill">SAFE</span></div></div>`;
+}else if(i===13){
+content=`<div class="glass" style="max-width:500px"><div class="sectiontitle">MY PROFILE</div><div class="avatar" style="width:65px;height:65px;font-size:25px">👤</div><label class="cardlabel">DISPLAY NAME</label><input class="field" id="profileName" placeholder="Your name" value="${localStorage.getItem('fsName')||'FinSmart User'}"><label class="cardlabel">EMAIL</label><input class="field" placeholder="demo@example.com"><button class="btn primary" onclick="saveProfile()">Save Profile</button></div>`;
+}else if(i===14){
+content=`<div class="glass"><div class="sectiontitle">APP SETTINGS</div><div class="rowline">Theme <span class="pill">Pink / Black</span></div><div class="rowline">Interface <span class="pill">Glass Neon</span></div><div class="rowline">Data storage <span class="pill">This browser</span></div><button class="btn" onclick="if(confirm('Clear demo transactions?')){transactions=[];save();render(14)}">Clear Demo Transactions</button></div>`;
+}else if(i===15){
+content=`<div class="glass"><div class="sectiontitle">HELP CENTER</div><p class="sub">Need help using the demo?</p><div class="rowline">How do I add demo money? <span class="pink">›</span></div><div class="rowline">How do I view transactions? <span class="pink">›</span></div><div class="rowline">Is this a real banking app? <span class="pink">No</span></div><p class="small">This project is a front-end demo. It does not connect to banks or payment networks.</p></div>`;
+}else if(i===16){
+content=`<div class="glass"><div class="sectiontitle">SECURITY CENTER</div><div class="rowline">Demo mode <span class="pill">ACTIVE</span></div><div class="rowline">Bank connection <span class="pill">NOT CONNECTED</span></div><div class="rowline">Payment processing <span class="pill">DISABLED</span></div><div class="rowline">Local demo data <span class="pill">ON DEVICE</span></div><p class="small">Never enter real banking passwords, card details or OTPs in this demo.</p></div>`;
+}else{
+content=`<div class="glass"><div class="amount">${title}</div><p class="sub">Your FinSmart Pro control center.</p></div>`;
+}
+el.innerHTML=`<h1>${title}</h1><div class="sub">FINSMART PRO / JARVIS FINANCIAL SYSTEM</div>${content}`;
+}
+function transfer(sending){
+let amount=Number(document.getElementById("value").value);
+let person=document.getElementById("person").value.trim();
+if(!amount||amount<=0||!person){alert("Enter a name/source and valid amount.");return}
+if(sending&&amount>balance){alert("Insufficient demo balance.");return}
+balance+=sending?-amount:amount;
+addTransaction(sending?"Sent":"Added",amount,person);save();
+alert(sending?"Demo transfer completed!":"Demo money added!");
+go(0);
+}
+function copyID(){navigator.clipboard?.writeText("FINSMART@DEMO");alert("Demo ID: FINSMART@DEMO")}
+function saveProfile(){localStorage.setItem("fsName",document.getElementById("profileName").value);alert("Demo profile saved!")}
+render(0);
 </script>
 </body>
 </html>
-
